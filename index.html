@@ -4,245 +4,480 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>zeeshan ❤️</title>
+<title>Forever Best Friends 💗</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  min-height:100vh;
-  background:radial-gradient(circle at center,#421027,#150514 65%,#050208);
-  color:white;
-  font-family:Georgia,serif;
-  overflow-x:hidden;
-  text-align:center;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-#petals,.stars{
-  position:fixed;inset:0;pointer-events:none;overflow:hidden;
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#180d29,#54234f,#a04468);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.petal{
-  position:absolute;top:-30px;
-  animation:fall linear infinite;
-  font-size:22px;
+
+/* BLOOMING BACKGROUND */
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #ff70b8;
+    filter: blur(120px);
+    opacity: .35;
+    animation: glow 7s infinite alternate;
 }
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(720deg);opacity:.1}
+
+.glow.one { top:-100px; left:-100px; }
+.glow.two { bottom:-120px; right:-100px; background:#b18aff; }
+
+@keyframes glow {
+    to { transform: scale(1.5); opacity:.6; }
 }
-.container{
-  position:relative;z-index:2;
-  width:min(92%,650px);
-  margin:45px auto;
-  padding:35px 22px;
-  border:1px solid #ff85b866;
-  border-radius:28px;
-  background:#ffffff0b;
-  backdrop-filter:blur(12px);
-  box-shadow:0 0 50px #ff176b22;
+
+.flower {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    animation: flowerFall linear infinite;
+    opacity: .8;
 }
-h1{
-  color:#ff9abb;
-  font-size:clamp(30px,7vw,48px);
-  text-shadow:0 0 25px #ff4081;
-  margin:15px 0;
+
+@keyframes flowerFall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
 }
-.subtitle{color:#ffd2df;line-height:1.8;font-size:17px}
-.heart{
-  font-size:100px;
-  margin:22px;
-  display:inline-block;
-  animation:heartbeat 1.3s infinite;
-  filter:drop-shadow(0 0 20px #ff276e);
+
+/* MAIN CARD */
+
+.card {
+    width: min(90%, 430px);
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    box-shadow: 0 15px 60px #0005;
+    z-index: 5;
+    animation: appear 1s ease;
 }
-@keyframes heartbeat{
-  0%,100%{transform:scale(1)}
-  15%{transform:scale(1.2)}
-  30%{transform:scale(1)}
-  45%{transform:scale(1.13)}
+
+@keyframes appear {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
 }
-.rose{font-size:65px;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}
-button{
-  border:0;padding:14px 25px;border-radius:30px;
-  font-size:16px;font-weight:bold;cursor:pointer;
-  margin:12px;transition:.3s;
+
+h1 {
+    color: #ffd2e9;
+    font-size: 30px;
+    margin-bottom: 15px;
 }
-button:hover{transform:scale(1.09);box-shadow:0 0 25px #ff70a5}
-.primary{background:linear-gradient(45deg,#ff347b,#ff9dbb);color:white}
-.secondary{background:#ffffff18;color:white;border:1px solid #ff8eae}
-.section{
-  display:none;
-  animation:appear 1s ease forwards;
-  margin-top:25px;
+
+p {
+    line-height: 1.7;
+    color: #ffe5f2;
+    margin-bottom: 20px;
 }
-@keyframes appear{
-  from{opacity:0;transform:translateY(25px)}
-  to{opacity:1;transform:translateY(0)}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ffc1e1;
+    outline: none;
+    border-radius: 15px;
+    background: #ffffff18;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 15px;
 }
-.message{
-  font-size:18px;line-height:2;
-  color:#ffe1eb;margin:20px 0;
+
+input::placeholder { color: #f8c8df; }
+
+button {
+    padding: 13px 27px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ff80b9,#ff4e92);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #ff4e9260;
+    transition: .25s;
 }
-.glow{
-  color:#ff9abb;
-  text-shadow:0 0 15px #ff4389;
+
+button:hover { transform: scale(1.06); }
+
+.hidden { display:none; }
+
+.error {
+    color: #ffd3dc;
+    font-size: 14px;
+    margin-top: 10px;
 }
-#fireworks{
-  position:fixed;inset:0;
-  z-index:10;pointer-events:none;
+
+/* YES NO SCREEN */
+
+.button-area {
+    height: 130px;
+    position: relative;
+    margin-top: 20px;
 }
-.footer{color:#cba3b4;font-size:13px;margin-top:35px}
+
+.choice {
+    position: absolute;
+    min-width: 105px;
+}
+
+#yes {
+    left: 12%;
+    top: 20px;
+}
+
+#no {
+    right: 12%;
+    top: 20px;
+    background: linear-gradient(135deg,#777,#444);
+    box-shadow: none;
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    animation: heartFly 3s ease-out forwards;
+    z-index: 10;
+}
+
+@keyframes heartFly {
+    0% { transform:translateY(0) scale(.5); opacity:1; }
+    100% { transform:translateY(-400px) scale(2); opacity:0; }
+}
+
+#finalMessage h1 {
+    font-size: 34px;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    to { transform:scale(1.08); }
+}
+
+.footer {
+    font-size: 12px;
+    color: #ffd5e8;
+    margin-top: 25px;
+}
+
+/* Add password area */
+
+.add-area {
+    margin-top: 22px;
+    border-top: 1px solid #ffffff30;
+    padding-top: 15px;
+}
+
+.small {
+    font-size: 12px;
+    padding: 9px 15px;
+}
+
+#newName {
+    padding: 10px;
+    font-size: 14px;
+}
 </style>
 </head>
 
 <body>
 
-<div id="petals"></div>
-<canvas id="fireworks"></canvas>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-<main class="container">
+<!-- LOGIN -->
 
-  <div class="rose">🌹</div>
+<div class="card" id="login">
 
-  <p class="glow">A Little Something From My Heart</p>
+    <div style="font-size:48px">🌸💗🌷</div>
 
-  <h1>I'm Sorry<br>zeeshan❤️</h1>
+    <h1>Secret Friendship World</h1>
 
-  <div class="heart">💗</div>
-
-  <p class="subtitle">
-    Sometimes words are not enough to express how sorry I am...
-    But today, I want to try.
-  </p>
-
-  <button class="primary" onclick="openSection('letter')">
-    Open My Heart 💌
-  </button>
-
-  <section class="section" id="letter">
-    <h1>Dear zeeshan🥺</h1>
-    <div class="message">
-      I know that I may have hurt you, and I am truly sorry.
-
-      <br><br>
-      I never wanted to become the reason behind your sadness.
-      If my words or actions hurt you, please forgive me.
-
-      <br><br>
-      You deserve happiness, respect and beautiful moments.
-      I don't want a simple sorry to hide my mistake.
-      I want my actions to show that I genuinely mean it.
-
-      <br><br>
-      <span class="glow">
-        You are special, zeeshan. ❤️
-      </span>
-    </div>
-
-    <button class="primary" onclick="openSection('surprise')">
-      One More Thing... ✨
-    </button>
-  </section>
-
-  <section class="section" id="surprise">
-    <div class="heart">💖</div>
-    <h1>A Small Request</h1>
-    <p class="message">
-      Can you give me one chance to make things right?
-      I cannot change what happened, but I can try to do better.
+    <p>
+        Some people are special,<br>
+        and this little world is only for them. 💕
+        <br><br>
+        Enter your secret name to unlock!
     </p>
 
-    <button class="primary" onclick="forgive()">
-      I Forgive You ❤️
-    </button>
+    <input id="password" type="password"
+    placeholder="Enter your secret password">
 
-    <button class="secondary" onclick="notYet()">
-      I'm Still Angry 😤
-    </button>
+    <button onclick="login()">Unlock My Surprise 💖</button>
 
-    <p id="response" class="message glow"></p>
-  </section>
+    <div class="error" id="error"></div>
 
-  <div class="footer">
-    Made with a sincere heart ❤️<br>
-    For zeeshan 🌹
-  </div>
+    <div class="add-area">
+        <p style="font-size:13px">Want to add another best friend?</p>
+        <input id="newName" placeholder="Enter a new name">
+        <button class="small" onclick="addFriend()">+ Add Friend</button>
+    </div>
 
-</main>
+    <div class="footer">Made with love & endless friendship 🌷</div>
+
+</div>
+
+<!-- FRIENDSHIP QUESTION -->
+
+<div class="card hidden" id="question">
+
+    <div style="font-size:55px">🥹💗</div>
+
+    <h1 id="welcome">Hey Bestie!</h1>
+
+    <p>
+        You are not just a friend.<br>
+        You are a beautiful part of my life.
+        <br><br>
+        So I have one little question for you...
+    </p>
+
+    <h1 style="font-size:23px">
+        Will you be my best friend forever? 🫶
+    </h1>
+
+    <div class="button-area" id="buttonArea">
+        <button class="choice" id="yes" onclick="yesClick()">
+            YES 💗
+        </button>
+
+        <button class="choice" id="no" onclick="noClick()">
+            NO 🙈
+        </button>
+    </div>
+
+    <p style="font-size:12px">
+        Choose carefully... 😏
+    </p>
+
+</div>
+
+<!-- FINAL SURPRISE -->
+
+<div class="card hidden" id="finalMessage">
+
+    <div style="font-size:65px">💐💗🦋</div>
+
+    <h1>YAAAAAY!!</h1>
+
+    <h2 style="color:#ffcae4;margin:15px">
+        Forever & Always!
+    </h2>
+
+    <p>
+        I knew you would say YES! 🥹
+        <br><br>
+        Life is more beautiful when you have
+        someone who makes you smile.
+        <br><br>
+        Thank you for being a part of my world.
+        No distance, no time, no situation
+        can change our friendship.
+        <br><br>
+        <b>YOU ARE SPECIAL. ALWAYS REMEMBER THAT! 💖</b>
+    </p>
+
+    <div style="font-size:35px">
+        🌹🌸🌷🦋🌹
+    </div>
+
+    <div class="footer">
+        A little friendship, a lifetime of memories. ♾️
+    </div>
+
+</div>
 
 <script>
-// Falling rose petals
-const petalBox=document.getElementById("petals");
 
-for(let i=0;i<35;i++){
-  let p=document.createElement("div");
-  p.className="petal";
-  p.innerHTML=["🌸","🌹","💗","✨"][Math.floor(Math.random()*4)];
-  p.style.left=Math.random()*100+"%";
-  p.style.animationDuration=(5+Math.random()*9)+"s";
-  p.style.animationDelay=Math.random()*8+"s";
-  petalBox.appendChild(p);
+/* FRIEND PASSWORDS */
+
+let friends = {
+    "hafsa": "Hafsa",
+    "zeeshan": "Zeeshan",
+    "ayesha": "Ayesha",
+    "mehak": "Mehak"
+};
+
+let currentFriend = "";
+let yesMoves = 0;
+let noMoves = 0;
+
+function login() {
+
+    let value = document.getElementById("password")
+        .value.trim().toLowerCase();
+
+    if (friends[value]) {
+
+        currentFriend = friends[value];
+
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("question").classList.remove("hidden");
+
+        document.getElementById("welcome").innerText =
+            "Hey " + currentFriend + "! 💗";
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Oops! Wrong password. Try again! 🌸";
+    }
 }
 
-// Reveal sections
-function openSection(id){
-  document.getElementById(id).style.display="block";
-  document.getElementById(id).scrollIntoView({
-    behavior:"smooth",block:"center"
-  });
+/* ADD NEW FRIEND */
+
+function addFriend() {
+
+    let name = document.getElementById("newName")
+        .value.trim();
+
+    if (!name) {
+        alert("Please enter a name!");
+        return;
+    }
+
+    let key = name.toLowerCase();
+
+    if (friends[key]) {
+        alert("This friend already exists!");
+        return;
+    }
+
+    friends[key] = name;
+
+    document.getElementById("newName").value = "";
+
+    alert(name + " added successfully! 💗");
+
 }
 
-// Forgiveness
-function forgive(){
-  document.getElementById("response").innerHTML=
-  "Thank you, zeeshan! ❤️🌹 Your smile means a lot. I promise to try to do better. ✨";
-  fireworks();
+/* MOVE BUTTONS */
+
+function moveButton(button) {
+
+    let area = document.getElementById("buttonArea");
+
+    let maxX = area.clientWidth - button.offsetWidth;
+    let maxY = area.clientHeight - button.offsetHeight;
+
+    button.style.left = Math.max(0,Math.random()*maxX) + "px";
+    button.style.top = Math.max(0,Math.random()*maxY) + "px";
 }
 
-// Still angry
-function notYet(){
-  document.getElementById("response").innerHTML=
-  "That's okay, zeeshan 🥺 Take your time. I understand. I won't rush you. ❤️";
+function noClick() {
+
+    noMoves++;
+
+    moveButton(document.getElementById("no"));
+
+    if (noMoves >= 3) {
+        document.getElementById("no").innerText =
+            "Still NO? 😂";
+    }
 }
 
-// Fireworks
-function fireworks(){
-  const canvas=document.getElementById("fireworks");
-  const ctx=canvas.getContext("2d");
-  canvas.width=innerWidth;
-  canvas.height=innerHeight;
+/* YES MOVES THREE TIMES, THEN FREEZES */
 
-  let particles=[];
-  for(let i=0;i<180;i++){
-    let angle=Math.random()*Math.PI*2;
-    let speed=Math.random()*7+2;
-    particles.push({
-      x:canvas.width/2,
-      y:canvas.height/2,
-      vx:Math.cos(angle)*speed,
-      vy:Math.sin(angle)*speed,
-      life:100,
-      size:Math.random()*4+1
-    });
-  }
+function yesClick() {
 
-  let frame=0;
-  function animate(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    particles.forEach(p=>{
-      p.x+=p.vx;
-      p.y+=p.vy;
-      p.vy+=.035;
-      p.life--;
-      ctx.fillStyle=`hsla(${330+Math.random()*50},100%,70%,${p.life/100})`;
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-      ctx.fill();
-    });
-    frame++;
-    if(frame<100)requestAnimationFrame(animate);
-    else ctx.clearRect(0,0,canvas.width,canvas.height);
-  }
-  animate();
+    let yes = document.getElementById("yes");
+
+    if (yesMoves < 3) {
+
+        yesMoves++;
+
+        moveButton(yes);
+
+        yes.innerText = "Catch me! 💕";
+
+    } else {
+
+        yes.style.left = "50%";
+        yes.style.top = "20px";
+        yes.style.transform = "translateX(-50%)";
+        yes.style.pointerEvents = "auto";
+
+        yesMoves = 4;
+
+        yes.innerText = "YES 💗";
+
+        yes.onclick = showFinal;
+
+        // First three clicks move it.
+        // Fourth click opens the surprise.
+
+    }
 }
+
+/* FINAL SURPRISE */
+
+function showFinal() {
+
+    document.getElementById("question").classList.add("hidden");
+
+    document.getElementById("finalMessage").classList.remove("hidden");
+
+    for(let i=0;i<50;i++) {
+        setTimeout(createHeart,i*80);
+    }
+}
+
+function createHeart() {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["💗","💕","💖","🌸","🌹","🦋"]
+        [Math.floor(Math.random()*6)];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.top = (50 + Math.random()*50) + "vh";
+    heart.style.fontSize = (20+Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),3000);
+}
+
+/* CONTINUOUS FLOWER ANIMATION */
+
+setInterval(()=>{
+
+    let flower = document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.innerHTML = ["🌸","🌷","🌺","💮","✨"]
+        [Math.floor(Math.random()*5)];
+
+    flower.style.left = Math.random()*100 + "vw";
+    flower.style.animationDuration = (5+Math.random()*7)+"s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(()=>flower.remove(),12000);
+
+},500);
+
 </script>
 
 </body>
