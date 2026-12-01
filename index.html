@@ -7,194 +7,192 @@
 <title>Forever Best Friends 💗</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ overflow:hidden;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#180d29,#54234f,#a04468);
+ color:white;
+ display:flex;
+ justify-content:center;
+ align-items:center;
 }
 
-body {
-    min-height: 100vh;
-    overflow: hidden;
-    font-family: 'Georgia', serif;
-    background: linear-gradient(135deg,#180d29,#54234f,#a04468);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.glow{
+ position:fixed;
+ width:350px;height:350px;
+ border-radius:50%;
+ background:#ff70b8;
+ filter:blur(120px);
+ opacity:.35;
+ animation:glow 7s infinite alternate;
+ pointer-events:none;
+}
+.glow.one{top:-100px;left:-100px}
+.glow.two{bottom:-120px;right:-100px;background:#b18aff}
+
+@keyframes glow{
+ to{transform:scale(1.5);opacity:.6}
 }
 
-/* BLOOMING BACKGROUND */
+/* EXTRA BLOOMING LAYER 1 */
 
-.glow {
-    position: fixed;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    background: #ff70b8;
-    filter: blur(120px);
-    opacity: .35;
-    animation: glow 7s infinite alternate;
+.bloom-layer-one{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:2;
+ background:
+ radial-gradient(ellipse at 15% 20%,#ff91c733,transparent 35%),
+ radial-gradient(ellipse at 85% 75%,#d7a0ff33,transparent 40%);
+ animation:bloomOne 8s ease-in-out infinite alternate;
 }
 
-.glow.one { top:-100px; left:-100px; }
-.glow.two { bottom:-120px; right:-100px; background:#b18aff; }
+/* EXTRA BLOOMING LAYER 2 */
 
-@keyframes glow {
-    to { transform: scale(1.5); opacity:.6; }
+.bloom-layer-two{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:3;
+ background:
+ radial-gradient(circle at 80% 15%,#ffc5e522,transparent 25%),
+ radial-gradient(circle at 20% 85%,#ff70b822,transparent 30%);
+ animation:bloomTwo 10s ease-in-out infinite alternate;
 }
 
-.flower {
-    position: fixed;
-    font-size: 25px;
-    pointer-events: none;
-    animation: flowerFall linear infinite;
-    opacity: .8;
+@keyframes bloomOne{
+ from{transform:scale(1);opacity:.5}
+ to{transform:scale(1.2);opacity:1}
 }
 
-@keyframes flowerFall {
-    0% { transform: translateY(-10vh) rotate(0deg); }
-    100% { transform: translateY(110vh) rotate(360deg); }
+@keyframes bloomTwo{
+ from{transform:scale(1.15);opacity:.4}
+ to{transform:scale(.95);opacity:1}
 }
 
-/* MAIN CARD */
+/* FLOWERS */
 
-.card {
-    width: min(90%, 430px);
-    padding: 35px 25px;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,.25);
-    background: rgba(255,255,255,.12);
-    backdrop-filter: blur(18px);
-    border-radius: 30px;
-    box-shadow: 0 15px 60px #0005;
-    z-index: 5;
-    animation: appear 1s ease;
+.flower{
+ position:fixed;
+ font-size:25px;
+ pointer-events:none;
+ animation:flowerFall linear infinite;
+ opacity:.8;
+ z-index:4;
 }
 
-@keyframes appear {
-    from { opacity:0; transform:translateY(30px); }
-    to { opacity:1; transform:translateY(0); }
+@keyframes flowerFall{
+ 0%{transform:translateY(-10vh) rotate(0deg)}
+ 100%{transform:translateY(110vh) rotate(360deg)}
 }
 
-h1 {
-    color: #ffd2e9;
-    font-size: 30px;
-    margin-bottom: 15px;
+/* CARD */
+
+.card{
+ width:min(90%,430px);
+ padding:35px 25px;
+ text-align:center;
+ border:1px solid #ffffff40;
+ background:#ffffff20;
+ backdrop-filter:blur(18px);
+ border-radius:30px;
+ box-shadow:0 15px 60px #0005;
+ z-index:5;
+ animation:appear 1s ease;
 }
 
-p {
-    line-height: 1.7;
-    color: #ffe5f2;
-    margin-bottom: 20px;
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #ffc1e1;
-    outline: none;
-    border-radius: 15px;
-    background: #ffffff18;
-    color: white;
-    text-align: center;
-    font-size: 16px;
-    margin-bottom: 15px;
+h1{color:#ffd2e9;font-size:30px;margin-bottom:15px}
+p{line-height:1.7;color:#ffe5f2;margin-bottom:20px}
+
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #ffc1e1;
+ outline:none;
+ border-radius:15px;
+ background:#ffffff18;
+ color:white;
+ text-align:center;
+ font-size:16px;
+ margin-bottom:15px;
 }
 
-input::placeholder { color: #f8c8df; }
+input::placeholder{color:#f8c8df}
 
-button {
-    padding: 13px 27px;
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(135deg,#ff80b9,#ff4e92);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    box-shadow: 0 5px 20px #ff4e9260;
-    transition: .25s;
+button{
+ padding:13px 27px;
+ border:none;
+ border-radius:30px;
+ background:linear-gradient(135deg,#ff80b9,#ff4e92);
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ box-shadow:0 5px 20px #ff4e9260;
+ transition:.25s;
 }
 
-button:hover { transform: scale(1.06); }
+button:hover{transform:scale(1.06)}
+.hidden{display:none}
+.error{color:#ffd3dc;font-size:14px;margin-top:10px}
 
-.hidden { display:none; }
-
-.error {
-    color: #ffd3dc;
-    font-size: 14px;
-    margin-top: 10px;
+.button-area{
+ height:130px;
+ position:relative;
+ margin-top:20px;
 }
 
-/* YES NO SCREEN */
-
-.button-area {
-    height: 130px;
-    position: relative;
-    margin-top: 20px;
+.choice{
+ position:absolute;
+ min-width:105px;
 }
 
-.choice {
-    position: absolute;
-    min-width: 105px;
+#yes{left:12%;top:20px}
+#no{
+ right:12%;top:20px;
+ background:linear-gradient(135deg,#777,#444);
+ box-shadow:none;
 }
 
-#yes {
-    left: 12%;
-    top: 20px;
+.heart{
+ position:fixed;
+ pointer-events:none;
+ animation:heartFly 3s ease-out forwards;
+ z-index:10;
 }
 
-#no {
-    right: 12%;
-    top: 20px;
-    background: linear-gradient(135deg,#777,#444);
-    box-shadow: none;
+@keyframes heartFly{
+ 0%{transform:translateY(0) scale(.5);opacity:1}
+ 100%{transform:translateY(-400px) scale(2);opacity:0}
 }
 
-.heart {
-    position: fixed;
-    pointer-events: none;
-    animation: heartFly 3s ease-out forwards;
-    z-index: 10;
+#finalMessage h1{
+ font-size:34px;
+ animation:pulse 1.5s infinite alternate;
 }
 
-@keyframes heartFly {
-    0% { transform:translateY(0) scale(.5); opacity:1; }
-    100% { transform:translateY(-400px) scale(2); opacity:0; }
+@keyframes pulse{to{transform:scale(1.08)}}
+
+.footer{
+ font-size:12px;
+ color:#ffd5e8;
+ margin-top:25px;
 }
 
-#finalMessage h1 {
-    font-size: 34px;
-    animation: pulse 1.5s infinite alternate;
+.add-area{
+ margin-top:22px;
+ border-top:1px solid #ffffff30;
+ padding-top:15px;
 }
 
-@keyframes pulse {
-    to { transform:scale(1.08); }
-}
-
-.footer {
-    font-size: 12px;
-    color: #ffd5e8;
-    margin-top: 25px;
-}
-
-/* Add password area */
-
-.add-area {
-    margin-top: 22px;
-    border-top: 1px solid #ffffff30;
-    padding-top: 15px;
-}
-
-.small {
-    font-size: 12px;
-    padding: 9px 15px;
-}
-
-#newName {
-    padding: 10px;
-    font-size: 14px;
-}
+.small{font-size:12px;padding:9px 15px}
 </style>
 </head>
 
@@ -203,279 +201,196 @@ button:hover { transform: scale(1.06); }
 <div class="glow one"></div>
 <div class="glow two"></div>
 
+<!-- TWO NEW BLOOMING LAYERS -->
+<div class="bloom-layer-one"></div>
+<div class="bloom-layer-two"></div>
+
 <!-- LOGIN -->
 
 <div class="card" id="login">
+ <div style="font-size:48px">🌸💗🌷</div>
+ <h1>Secret Friendship World</h1>
 
-    <div style="font-size:48px">🌸💗🌷</div>
+ <p>
+ Some people are special,<br>
+ and this little world is only for them. 💕
+ <br><br>
+ Enter your secret name to unlock!
+ </p>
 
-    <h1>Secret Friendship World</h1>
+ <input id="password" type="password"
+ placeholder="Enter your secret password">
 
-    <p>
-        Some people are special,<br>
-        and this little world is only for them. 💕
-        <br><br>
-        Enter your secret name to unlock!
-    </p>
+ <button onclick="login()">Unlock My Surprise 💖</button>
+ <div class="error" id="error"></div>
 
-    <input id="password" type="password"
-    placeholder="Enter your secret password">
+ <div class="add-area">
+ <p style="font-size:13px">Want to add another best friend?</p>
+ <input id="newName" placeholder="Enter a new name">
+ <button class="small" onclick="addFriend()">+ Add Friend</button>
+ </div>
 
-    <button onclick="login()">Unlock My Surprise 💖</button>
-
-    <div class="error" id="error"></div>
-
-    <div class="add-area">
-        <p style="font-size:13px">Want to add another best friend?</p>
-        <input id="newName" placeholder="Enter a new name">
-        <button class="small" onclick="addFriend()">+ Add Friend</button>
-    </div>
-
-    <div class="footer">Made with love & endless friendship 🌷</div>
-
+ <div class="footer">Made with love & endless friendship 🌷</div>
 </div>
 
-<!-- FRIENDSHIP QUESTION -->
+<!-- QUESTION -->
 
 <div class="card hidden" id="question">
+ <div style="font-size:55px">🥹💗</div>
+ <h1 id="welcome">Hey Bestie!</h1>
 
-    <div style="font-size:55px">🥹💗</div>
+ <p>
+ You are not just a friend.<br>
+ You are a beautiful part of my life.
+ <br><br>
+ So I have one little question for you...
+ </p>
 
-    <h1 id="welcome">Hey Bestie!</h1>
+ <h1 style="font-size:23px">
+ Will you be my best friend forever? 🫶
+ </h1>
 
-    <p>
-        You are not just a friend.<br>
-        You are a beautiful part of my life.
-        <br><br>
-        So I have one little question for you...
-    </p>
+ <div class="button-area" id="buttonArea">
+ <button class="choice" id="yes" onclick="yesClick()">YES 💗</button>
+ <button class="choice" id="no" onclick="noClick()">NO 🙈</button>
+ </div>
 
-    <h1 style="font-size:23px">
-        Will you be my best friend forever? 🫶
-    </h1>
-
-    <div class="button-area" id="buttonArea">
-        <button class="choice" id="yes" onclick="yesClick()">
-            YES 💗
-        </button>
-
-        <button class="choice" id="no" onclick="noClick()">
-            NO 🙈
-        </button>
-    </div>
-
-    <p style="font-size:12px">
-        Choose carefully... 😏
-    </p>
-
+ <p style="font-size:12px">Choose carefully... 😏</p>
 </div>
 
 <!-- FINAL SURPRISE -->
 
 <div class="card hidden" id="finalMessage">
+ <div style="font-size:65px">💐💗🦋</div>
+ <h1>YAAAAAY!!</h1>
+ <h2 style="color:#ffcae4;margin:15px">Forever & Always!</h2>
 
-    <div style="font-size:65px">💐💗🦋</div>
+ <p>
+ I knew you would say YES! 🥹
+ <br><br>
+ Life is more beautiful when you have
+ someone who makes you smile.
+ <br><br>
+ Thank you for being a part of my world.
+ No distance, no time, no situation
+ can change our friendship.
+ <br><br>
+ <b>YOU ARE SPECIAL. ALWAYS REMEMBER THAT! 💖</b>
+ </p>
 
-    <h1>YAAAAAY!!</h1>
+ <div style="font-size:35px">🌹🌸🌷🦋🌹</div>
 
-    <h2 style="color:#ffcae4;margin:15px">
-        Forever & Always!
-    </h2>
-
-    <p>
-        I knew you would say YES! 🥹
-        <br><br>
-        Life is more beautiful when you have
-        someone who makes you smile.
-        <br><br>
-        Thank you for being a part of my world.
-        No distance, no time, no situation
-        can change our friendship.
-        <br><br>
-        <b>YOU ARE SPECIAL. ALWAYS REMEMBER THAT! 💖</b>
-    </p>
-
-    <div style="font-size:35px">
-        🌹🌸🌷🦋🌹
-    </div>
-
-    <div class="footer">
-        A little friendship, a lifetime of memories. ♾️
-    </div>
-
+ <div class="footer">
+ A little friendship, a lifetime of memories. ♾️
+ </div>
 </div>
 
 <script>
 
-/* FRIEND PASSWORDS */
-
-let friends = {
-    "hafsa": "Hafsa",
-    "zeeshan": "Zeeshan",
-    "ayesha": "Ayesha",
-    "mehak": "Mehak"
+let friends={
+ hafsa:"Hafsa",
+ zeeshan:"Zeeshan",
+ ayesha:"Ayesha",
+ mehak:"Mehak"
 };
 
-let currentFriend = "";
-let yesMoves = 0;
-let noMoves = 0;
+let currentFriend="";
+let yesMoves=0;
+let noMoves=0;
 
-function login() {
+function login(){
+ let value=document.getElementById("password").value.trim().toLowerCase();
 
-    let value = document.getElementById("password")
-        .value.trim().toLowerCase();
-
-    if (friends[value]) {
-
-        currentFriend = friends[value];
-
-        document.getElementById("login").classList.add("hidden");
-        document.getElementById("question").classList.remove("hidden");
-
-        document.getElementById("welcome").innerText =
-            "Hey " + currentFriend + "! 💗";
-
-    } else {
-
-        document.getElementById("error").innerText =
-            "Oops! Wrong password. Try again! 🌸";
-    }
+ if(friends[value]){
+  currentFriend=friends[value];
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("question").classList.remove("hidden");
+  document.getElementById("welcome").innerText="Hey "+currentFriend+"! 💗";
+ }else{
+  document.getElementById("error").innerText="Oops! Wrong password. Try again! 🌸";
+ }
 }
 
-/* ADD NEW FRIEND */
+function addFriend(){
+ let name=document.getElementById("newName").value.trim();
+ if(!name){alert("Please enter a name!");return;}
 
-function addFriend() {
+ let key=name.toLowerCase();
 
-    let name = document.getElementById("newName")
-        .value.trim();
+ if(friends[key]){
+  alert("This friend already exists!");
+  return;
+ }
 
-    if (!name) {
-        alert("Please enter a name!");
-        return;
-    }
-
-    let key = name.toLowerCase();
-
-    if (friends[key]) {
-        alert("This friend already exists!");
-        return;
-    }
-
-    friends[key] = name;
-
-    document.getElementById("newName").value = "";
-
-    alert(name + " added successfully! 💗");
-
+ friends[key]=name;
+ document.getElementById("newName").value="";
+ alert(name+" added successfully! 💗");
 }
 
-/* MOVE BUTTONS */
+function moveButton(button){
+ let area=document.getElementById("buttonArea");
+ let maxX=area.clientWidth-button.offsetWidth;
+ let maxY=area.clientHeight-button.offsetHeight;
 
-function moveButton(button) {
-
-    let area = document.getElementById("buttonArea");
-
-    let maxX = area.clientWidth - button.offsetWidth;
-    let maxY = area.clientHeight - button.offsetHeight;
-
-    button.style.left = Math.max(0,Math.random()*maxX) + "px";
-    button.style.top = Math.max(0,Math.random()*maxY) + "px";
+ button.style.left=Math.max(0,Math.random()*maxX)+"px";
+ button.style.top=Math.max(0,Math.random()*maxY)+"px";
 }
 
-function noClick() {
+function noClick(){
+ noMoves++;
+ moveButton(document.getElementById("no"));
 
-    noMoves++;
-
-    moveButton(document.getElementById("no"));
-
-    if (noMoves >= 3) {
-        document.getElementById("no").innerText =
-            "Still NO? 😂";
-    }
+ if(noMoves>=3){
+  document.getElementById("no").innerText="Still NO? 😂";
+ }
 }
 
-/* YES MOVES THREE TIMES, THEN FREEZES */
+function yesClick(){
+ let yes=document.getElementById("yes");
 
-function yesClick() {
-
-    let yes = document.getElementById("yes");
-
-    if (yesMoves < 3) {
-
-        yesMoves++;
-
-        moveButton(yes);
-
-        yes.innerText = "Catch me! 💕";
-
-    } else {
-
-        yes.style.left = "50%";
-        yes.style.top = "20px";
-        yes.style.transform = "translateX(-50%)";
-        yes.style.pointerEvents = "auto";
-
-        yesMoves = 4;
-
-        yes.innerText = "YES 💗";
-
-        yes.onclick = showFinal;
-
-        // First three clicks move it.
-        // Fourth click opens the surprise.
-
-    }
+ if(yesMoves<3){
+  yesMoves++;
+  moveButton(yes);
+  yes.innerText="Catch me! 💕";
+ }else{
+  yes.style.left="50%";
+  yes.style.top="20px";
+  yes.style.transform="translateX(-50%)";
+  yes.innerText="YES 💗";
+  yes.onclick=showFinal;
+ }
 }
 
-/* FINAL SURPRISE */
+function showFinal(){
+ document.getElementById("question").classList.add("hidden");
+ document.getElementById("finalMessage").classList.remove("hidden");
 
-function showFinal() {
-
-    document.getElementById("question").classList.add("hidden");
-
-    document.getElementById("finalMessage").classList.remove("hidden");
-
-    for(let i=0;i<50;i++) {
-        setTimeout(createHeart,i*80);
-    }
+ for(let i=0;i<50;i++){
+  setTimeout(createHeart,i*80);
+ }
 }
 
-function createHeart() {
-
-    let heart = document.createElement("div");
-
-    heart.className = "heart";
-
-    heart.innerHTML = ["💗","💕","💖","🌸","🌹","🦋"]
-        [Math.floor(Math.random()*6)];
-
-    heart.style.left = Math.random()*100 + "vw";
-    heart.style.top = (50 + Math.random()*50) + "vh";
-    heart.style.fontSize = (20+Math.random()*25) + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(()=>heart.remove(),3000);
+function createHeart(){
+ let heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML=["💗","💕","💖","🌸","🌹","🦋"][Math.floor(Math.random()*6)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.top=(50+Math.random()*50)+"vh";
+ heart.style.fontSize=(20+Math.random()*25)+"px";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),3000);
 }
 
 /* CONTINUOUS FLOWER ANIMATION */
 
 setInterval(()=>{
-
-    let flower = document.createElement("div");
-
-    flower.className = "flower";
-
-    flower.innerHTML = ["🌸","🌷","🌺","💮","✨"]
-        [Math.floor(Math.random()*5)];
-
-    flower.style.left = Math.random()*100 + "vw";
-    flower.style.animationDuration = (5+Math.random()*7)+"s";
-
-    document.body.appendChild(flower);
-
-    setTimeout(()=>flower.remove(),12000);
-
+ let flower=document.createElement("div");
+ flower.className="flower";
+ flower.innerHTML=["🌸","🌷","🌺","💮","✨"][Math.floor(Math.random()*5)];
+ flower.style.left=Math.random()*100+"vw";
+ flower.style.animationDuration=(5+Math.random()*7)+"s";
+ document.body.appendChild(flower);
+ setTimeout(()=>flower.remove(),12000);
 },500);
 
 </script>
